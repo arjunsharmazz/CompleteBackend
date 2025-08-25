@@ -14,7 +14,7 @@ const insertdata = (req, res) => {
         })
     }).catch((err) => console.log(err))
 }
-const  datafind =  async (req, res) => {
+const datafind = async (req, res) => {
     const datasee = await userModel.find().then((d) => {
         res.send({
             status: 1,
@@ -64,19 +64,19 @@ const userdelete = async (req, res) => {
 }
 
 
-const userUpdate=  async (req, res) => {
+const userUpdate = async (req, res) => {
     const id = req.params.id;
     const dataUpdate = {
         name: req.body.name,
         age: req.body.age,
         add: req.body.add
     }
-    const c = await userModel.updateOne({_id:id},dataUpdate)
+    const c = await userModel.updateOne({ _id: id }, dataUpdate)
     res.send({
-        succes:1,
-        msg:"updates",
+        succes: 1,
+        msg: "updates",
         c
     })
 
 }
-module.exports={insertdata,datafind,userdelete,userUpdate}
+module.exports = { insertdata, datafind, userdelete, userUpdate }
